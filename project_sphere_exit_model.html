@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Sphere — Exit-modell</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue-50: #E6F1FB;
+    --blue-200: #85B7EB;
+    --blue-400: #378ADD;
+    --blue-600: #185FA5;
+    --blue-800: #0C447C;
+    --teal-400: #1D9E75;
+    --teal-200: #5DCAA5;
+    --purple-200: #AFA9EC;
+    --purple-400: #7F77DD;
+    --red-400: #E24B4A;
+    --amber-400: #BA7517;
+    --gray-50: #F8F8F6;
+    --gray-100: #F1EFE8;
+    --gray-200: #D3D1C7;
+    --gray-400: #888780;
+    --gray-600: #5F5E5A;
+    --gray-800: #444441;
+    --text: #2C2C2A;
+    --text-muted: #5F5E5A;
+    --text-hint: #888780;
+    --border: rgba(44,44,42,0.12);
+    --border-mid: rgba(44,44,42,0.2);
+    --surface: #ffffff;
+    --bg: #F8F7F4;
+    --radius: 10px;
+    --radius-lg: 14px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  header {
+    margin-bottom: 2.5rem;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue-600);
+    margin-bottom: 0.4rem;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-hint);
+    margin-bottom: 1rem;
+  }
+
+  /* Scenario buttons */
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 8px;
+    margin-bottom: 0;
+  }
+
+  .sc-btn {
+    background: var(--gray-100);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 9px 10px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    text-align: center;
+    color: var(--text-muted);
+    transition: all 0.15s;
+    line-height: 1.3;
+  }
+
+  .sc-btn:hover {
+    background: var(--blue-50);
+    border-color: var(--blue-200);
+    color: var(--blue-800);
+  }
+
+  .sc-btn strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  /* Sliders */
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+  }
+
+  .slider-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    min-width: 150px;
+  }
+
+  input[type=range] {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--gray-200);
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--blue-600);
+    border: 2px solid white;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    cursor: pointer;
+  }
+
+  .slider-val {
+    font-size: 13px;
+    font-weight: 500;
+    min-width: 72px;
+    text-align: right;
+    color: var(--text);
+  }
+
+  /* Tabs for investment amounts */
+  .tab-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1.5rem;
+  }
+
+  .tab {
+    padding: 7px 16px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    border: 0.5px solid var(--border-mid);
+    border-radius: 20px;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-muted);
+    transition: all 0.15s;
+  }
+
+  .tab.active {
+    background: var(--blue-600);
+    border-color: var(--blue-600);
+    color: white;
+  }
+
+  /* Metric cards */
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+
+  .metric {
+    background: var(--gray-100);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+
+  .metric-label {
+    font-size: 11px;
+    color: var(--text-hint);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .metric-value {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text);
+    font-family: 'Playfair Display', serif;
+  }
+
+  .metric-value.positive { color: var(--teal-400); }
+  .metric-value.negative { color: var(--red-400); }
+
+  .metric-sub {
+    font-size: 11px;
+    color: var(--text-hint);
+    margin-top: 3px;
+  }
+
+  /* Waterfall bars */
+  .wf-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 7px;
+  }
+
+  .wf-lbl {
+    font-size: 12px;
+    color: var(--text-muted);
+    min-width: 190px;
+  }
+
+  .wf-bar-wrap {
+    flex: 1;
+    height: 20px;
+    background: var(--gray-100);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .wf-bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.35s ease;
+  }
+
+  .wf-amt {
+    font-size: 12px;
+    font-weight: 500;
+    min-width: 80px;
+    text-align: right;
+    color: var(--text);
+  }
+
+  .divider {
+    border: none;
+    border-top: 0.5px solid var(--border);
+    margin: 1.25rem 0;
+  }
+
+  /* Returns table */
+  .returns-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .returns-table th {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-hint);
+    padding: 6px 10px;
+    text-align: right;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .returns-table th:first-child { text-align: left; }
+
+  .returns-table td {
+    padding: 8px 10px;
+    text-align: right;
+    border-bottom: 0.5px solid var(--border);
+    color: var(--text);
+  }
+
+  .returns-table td:first-child { text-align: left; color: var(--text-muted); }
+
+  .returns-table tr:last-child td { border-bottom: none; }
+
+  .returns-table .highlight { font-weight: 500; }
+
+  footer {
+    margin-top: 2rem;
+    font-size: 11px;
+    color: var(--text-hint);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="eyebrow">Brånnestad Capital — Investeringsanalys</div>
+    <h1>Project Sphere — Exit-modell</h1>
+    <p class="subtitle">eEquity Growth V AB · Preferensaktier + 85/15 vinstdelning</p>
+  </header>
+
+  <!-- Scenarios -->
+  <div class="card">
+    <div class="section-label">Snabbscenario</div>
+    <div class="scenario-grid">
+      <button class="sc-btn" onclick="setMult(0.5)"><strong>0,5x</strong>Förlust</button>
+      <button class="sc-btn" onclick="setMult(1)"><strong>1,0x</strong>Nollresultat</button>
+      <button class="sc-btn" onclick="setMult(2)"><strong>2,0x</strong>Måttlig</button>
+      <button class="sc-btn" onclick="setMult(3)"><strong>3,0x</strong>Bra</button>
+      <button class="sc-btn" onclick="setMult(5)"><strong>5,0x</strong>Starkt</button>
+      <button class="sc-btn" onclick="setMult(10)"><strong>10x</strong>Exceptionellt</button>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="card">
+    <div class="section-label">Parametrar</div>
+
+    <div class="tab-row" id="invest-tabs">
+      <button class="tab" onclick="setInvest(0.3)">300 kSEK</button>
+      <button class="tab" onclick="setInvest(1.5)">1,5 MSEK</button>
+      <button class="tab active" onclick="setInvest(10)">10 MSEK</button>
+    </div>
+
+    <div class="slider-row">
+      <span class="slider-label">Din investering (MSEK)</span>
+      <input type="range" min="0.1" max="50" step="0.1" value="10" id="invest" oninput="syncInvestTabs(); update()">
+      <span class="slider-val" id="invest-out">10 MSEK</span>
+    </div>
+    <div class="slider-row">
+      <span class="slider-label">Exit-multipel</span>
+      <input type="range" min="0.1" max="15" step="0.1" value="5" id="mult" oninput="update()">
+      <span class="slider-val" id="mult-out">5,0x</span>
+    </div>
+    <div class="slider-row">
+      <span class="slider-label">Innehavstid (år)</span>
+      <input type="range" min="1" max="15" step="1" value="5" id="years" oninput="update()">
+      <span class="slider-val" id="years-out">5 år</span>
+    </div>
+    <div class="slider-row">
+      <span class="slider-label">eEquity carry</span>
+      <input type="range" min="0" max="30" step="1" value="15" id="carry" oninput="update()">
+      <span class="slider-val" id="carry-out">15%</span>
+    </div>
+  </div>
+
+  <!-- Metrics -->
+  <div class="card">
+    <div class="section-label">Utfall</div>
+    <div class="metric-grid" id="metrics"></div>
+
+    <div class="section-label">Fördelning av exitlikvid</div>
+    <div id="waterfall"></div>
+  </div>
+
+  <!-- Returns table -->
+  <div class="card">
+    <div class="section-label">Avkastningstabell — din investering vid olika scenarion</div>
+    <table class="returns-table" id="returns-table"></table>
+  </div>
+
+  <footer>Brånnestad Capital · Konfidentiellt · Endast för internt bruk</footer>
+</div>
+
+<script>
+const INVEST_PRESETS = [0.3, 1.5, 10];
+
+function sv(n, dec=1) {
+  return n.toLocaleString('sv-SE', {minimumFractionDigits: dec, maximumFractionDigits: dec});
+}
+
+function fmtSEK(msek) {
+  if (Math.abs(msek) < 1) return Math.round(msek * 1000) + ' kSEK';
+  return sv(msek) + ' MSEK';
+}
+
+function irr(invest, total, years) {
+  if (years <= 0 || invest <= 0) return 0;
+  return (Math.pow(total / invest, 1 / years) - 1) * 100;
+}
+
+function setMult(m) {
+  document.getElementById('mult').value = m;
+  update();
+}
+
+function setInvest(m) {
+  document.getElementById('invest').value = m;
+  syncInvestTabs();
+  update();
+}
+
+function syncInvestTabs() {
+  const val = parseFloat(document.getElementById('invest').value);
+  document.querySelectorAll('#invest-tabs .tab').forEach((btn, i) => {
+    btn.classList.toggle('active', Math.abs(INVEST_PRESETS[i] - val) < 0.05);
+  });
+}
+
+function update() {
+  const invest = parseFloat(document.getElementById('invest').value);
+  const mult   = parseFloat(document.getElementById('mult').value);
+  const years  = parseInt(document.getElementById('years').value);
+  const carry  = parseFloat(document.getElementById('carry').value) / 100;
+
+  document.getElementById('invest-out').textContent = fmtSEK(invest);
+  document.getElementById('mult-out').textContent   = sv(mult) + 'x';
+  document.getElementById('years-out').textContent  = years + ' år';
+  document.getElementById('carry-out').textContent  = Math.round(carry * 100) + '%';
+
+  const exitTotal    = invest * mult;
+  const kapital      = Math.min(invest, exitTotal);
+  const vinst        = Math.max(0, exitTotal - invest);
+  const eqCarry      = vinst * carry;
+  const coVinst      = vinst * (1 - carry);
+  const coTotal      = kapital + coVinst;
+  const coMult       = invest > 0 ? coTotal / invest : 0;
+  const nettoVinst   = coTotal - invest;
+  const aarligIRR    = irr(invest, coTotal, years);
+  const isLoss       = exitTotal < invest;
+
+  // Metrics
+  const m = document.getElementById('metrics');
+  m.innerHTML = `
+    <div class="metric">
+      <div class="metric-label">Din utbetalning</div>
+      <div class="metric-value ${isLoss ? 'negative' : 'positive'}">${fmtSEK(coTotal)}</div>
+      <div class="metric-sub">${sv(coMult)}x på insatt kapital</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Total vinst/förlust</div>
+      <div class="metric-value ${isLoss ? 'negative' : 'positive'}">${isLoss ? '−' : '+'}${fmtSEK(Math.abs(nettoVinst))}</div>
+      <div class="metric-sub">efter carry</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Årlig avkastning (IRR)</div>
+      <div class="metric-value ${aarligIRR < 0 ? 'negative' : aarligIRR > 0 ? 'positive' : ''}">${sv(aarligIRR)}%</div>
+      <div class="metric-sub">per år över ${years} år</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">eEquity carry</div>
+      <div class="metric-value">${fmtSEK(eqCarry)}</div>
+      <div class="metric-sub">${Math.round(carry*100)}% av vinst</div>
+    </div>
+  `;
+
+  // Waterfall
+  const maxBar = Math.max(exitTotal, invest);
+  function bar(lbl, amt, color) {
+    const w = Math.max(0, Math.min(100, (amt / maxBar) * 100));
+    return `<div class="wf-row">
+      <span class="wf-lbl">${lbl}</span>
+      <div class="wf-bar-wrap"><div class="wf-bar" style="width:${w.toFixed(1)}%;background:${color}"></div></div>
+      <span class="wf-amt">${fmtSEK(amt)}</span>
+    </div>`;
+  }
+  let wf = bar('Exitlikvid totalt', exitTotal, '#1D9E75');
+  wf += bar('→ Kapitalretur (preferens)', kapital, '#378ADD');
+  if (vinst > 0) {
+    wf += bar(`→ Din vinstdel (${Math.round((1-carry)*100)}%)`, coVinst, '#5DCAA5');
+    wf += bar(`→ eEquity carry (${Math.round(carry*100)}%)`, eqCarry, '#AFA9EC');
+  }
+  if (isLoss) wf += bar('Kapitalförlust', invest - exitTotal, '#E24B4A');
+  document.getElementById('waterfall').innerHTML = wf;
+
+  // Returns table
+  const scenarios = [
+    {label: 'Konkurs', m: 0},
+    {label: '0,5x (förlust)', m: 0.5},
+    {label: '1x (nollresultat)', m: 1},
+    {label: '2x', m: 2},
+    {label: '3x', m: 3},
+    {label: '5x', m: 5},
+    {label: '7x', m: 7},
+    {label: '10x', m: 10},
+  ];
+
+  const investAmounts = [0.3, 1.5, invest];
+  const headers = investAmounts.map(a => fmtSEK(a));
+
+  let tbl = '<thead><tr><th>Scenario</th>';
+  investAmounts.forEach((a, i) => {
+    tbl += `<th>${headers[i]}<br><span style="font-weight:400;font-size:10px;text-transform:none;letter-spacing:0">Utbet. / IRR</span></th>`;
+  });
+  tbl += '</tr></thead><tbody>';
+
+  scenarios.forEach(sc => {
+    const highlight = Math.abs(sc.m - mult) < 0.01;
+    tbl += `<tr${highlight ? ' style="background:var(--blue-50)"' : ''}>`;
+    tbl += `<td${highlight ? ' style="font-weight:500"' : ''}>${sc.label}</td>`;
+    investAmounts.forEach(inv => {
+      const et  = inv * sc.m;
+      const kap = Math.min(inv, et);
+      const v   = Math.max(0, et - inv);
+      const tot = kap + v * (1 - carry);
+      const r   = irr(inv, tot, years);
+      const pos = tot >= inv;
+      tbl += `<td class="highlight" style="color:${pos ? 'var(--teal-400)' : 'var(--red-400)'}">
+        ${fmtSEK(tot)}<br>
+        <span style="font-size:11px;font-weight:400;color:var(--text-hint)">${sv(r)}%/år</span>
+      </td>`;
+    });
+    tbl += '</tr>';
+  });
+
+  tbl += '</tbody>';
+  document.getElementById('returns-table').innerHTML = tbl;
+}
+
+update();
+</script>
+</body>
+</html>
